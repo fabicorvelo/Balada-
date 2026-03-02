@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NeonComanda • Admin Root & Garçons</title>
+  <style>
+    :root{
+      --bg:#07060a;
+      --bg2:#0c0a12;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.09);
+      --stroke:rgba(255,255,255,.12);
+      --stroke2:rgba(255,255,255,.18);
+      --txt:#f7f2ff;
+      --muted:rgba(247,242,255,.70);
+      --muted2:rgba(247,242,255,.52);
+      --pink:#ff2bd6;
+      --pink2:#ff4be0;
+      --pink3:#ff77ea;
+      --good:#2bff9b;
+      --warn:#ffd166;
+      --bad:#ff3b6b;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --shadow2: 0 10px 26px rgba(0,0,0,.55);
+      --radius: 22px;
+      --radius2: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--txt);
+      background:
+        radial-gradient(1200px 700px at 20% 0%, rgba(255,43,214,.18), transparent 60%),
+        radial-gradient(900px 500px at 80% 20%, rgba(255,119,234,.12), transparent 60%),
+        radial-gradient(800px 600px at 50% 100%, rgba(43,255,155,.08), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .wrap{max-width:1180px;margin:0 auto;padding:18px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:12px; padding:10px 2px 18px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.8), rgba(255,255,255,0) 55%),
+                  linear-gradient(135deg, rgba(255,43,214,1), rgba(0,0,0,0) 55%),
+                  linear-gradient(225deg, rgba(255,119,234,1), rgba(0,0,0,0) 55%),
+                  linear-gradient(315deg, rgba(43,255,155,1), rgba(0,0,0,0) 55%),
+                  rgba(255,255,255,.06);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.10) inset, 0 12px 35px rgba(255,43,214,.14);
+      position:relative;
+    }
+    .brand h1{margin:0;font-size:16px;letter-spacing:.3px}
+    .brand small{display:block;color:var(--muted2);margin-top:2px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow2);
+      backdrop-filter: blur(12px);
+    }
+    .pill .dot{
+      width:10px;height:10px;border-radius:999px;background:var(--pink);
+      box-shadow: 0 0 0 3px rgba(255,43,214,.16), 0 0 24px rgba(255,43,214,.55);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(700px 240px at 10% 0%, rgba(255,43,214,.20), transparent 55%),
+                  radial-gradient(600px 220px at 90% 0%, rgba(43,255,155,.12), transparent 60%);
+      pointer-events:none;
+      opacity:.65;
+    }
+    .card > *{position:relative}
+    .card-h{
+      padding:16px 16px 0;
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    }
+    .title{margin:0;font-size:16px}
+    .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+    .card-b{padding:16px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      appearance:none;border:0;cursor:pointer;
+      padding:11px 13px;border-radius:14px;
+      font-weight:700;font-size:13px;letter-spacing:.2px;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      transition: transform .12s ease, filter .12s ease, background .12s ease;
+      user-select:none;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn-primary{
+      color:#0b0610;
+      background: linear-gradient(135deg, var(--pink), var(--pink3));
+      box-shadow: 0 14px 30px rgba(255,43,214,.22);
+    }
+    .btn-ghost{
+      color:var(--txt);
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .btn-danger{
+      color:#fff;
+      background: linear-gradient(135deg, rgba(255,59,107,1), rgba(255,43,214,.85));
+      box-shadow: 0 14px 30px rgba(255,59,107,.18);
+    }
+    .btn-good{
+      color:#06120c;
+      background: linear-gradient(135deg, rgba(43,255,155,1), rgba(43,255,155,.55));
+      box-shadow: 0 14px 30px rgba(43,255,155,.16);
+    }
+    .btn-sm{padding:8px 10px;border-radius:12px;font-weight:800;font-size:12px}
+    .btn-block{width:100%}
+    .muted{color:var(--muted)}
+    .mono{font-family:var(--mono)}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size:12px;font-weight:800;
+    }
+    .badge strong{color:var(--txt)}
+    .form{
+      display:grid; gap:10px;
+    }
+    label{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.2px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.30);
+      color:var(--txt);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(255,43,214,.35);
+      box-shadow: 0 0 0 4px rgba(255,43,214,.12);
+    }
+    .field{
+      display:grid; gap:7px;
+    }
+    .split{
+      display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    }
+    @media(max-width:520px){.split{grid-template-columns:1fr}}
+    .help{font-size:12px;color:var(--muted2);line-height:1.4;margin-top:-2px}
+    .hr{height:1px;background:rgba(255,255,255,.10);margin:14px 0}
+    .list{
+      display:grid; gap:10px;
+    }
+    .item{
+      padding:12px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .item .left{min-width:0}
+    .item .name{font-weight:900}
+    .item .meta{font-size:12px;color:var(--muted);margin-top:3px}
+    .item .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .hidden{display:none !important}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{
+      padding:9px 11px;border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      cursor:pointer;font-weight:900;font-size:12px;color:var(--muted);
+    }
+    .tab.active{
+      color:#0b0610;
+      background: linear-gradient(135deg, var(--pink), var(--pink3));
+      border-color: transparent;
+    }
+    /* Modal */
+    .modal{
+      position:fixed; inset:0;
+      display:flex;align-items:center;justify-content:center;
+      background: rgba(0,0,0,.60);
+      backdrop-filter: blur(10px);
+      padding:18px;
+      z-index:999;
+    }
+    .modal-card{
+      width:min(520px, 100%);
+      border-radius:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .modal-card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(600px 220px at 20% 0%, rgba(255,43,214,.22), transparent 60%),
+                  radial-gradient(600px 220px at 80% 0%, rgba(43,255,155,.10), transparent 60%);
+      opacity:.7; pointer-events:none;
+    }
+    .modal-card > *{position:relative}
+    .modal-h{padding:16px 16px 0}
+    .modal-b{padding:14px 16px 16px}
+    .modal-h h3{margin:0;font-size:16px}
+    .modal-h p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+    /* Print */
+    @media print{
+      body{background:#fff;color:#000}
+      header, .no-print{display:none !important}
+      .card{box-shadow:none;border:0;background:#fff}
+      .card::before{display:none}
+      input,select,textarea{border:1px solid #ddd;background:#fff;color:#000}
+      .item{border:1px solid #ddd;background:#fff}
+      .badge{border:1px solid #ddd;background:#fff;color:#333}
+      .btn{display:none !important}
+      .wrap{max-width:900px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="no-print">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>NeonComanda</h1>
+          <small>Preto + Rosa • Admin Root & Garçons • LocalStorage</small>
+        </div>
+      </div>
+      <div class="pill">
+        <span class="dot"></span>
+        <div style="display:grid;gap:2px">
+          <div style="font-weight:900;font-size:12px;letter-spacing:.3px">SISTEMA ONLINE (LOCAL)</div>
+          <div class="muted" style="font-size:12px" id="whoami">Não autenticado</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT -->
+      <section class="card">
+        <div class="card-h">
+          <div>
+            <h2 class="title" id="screenTitle">Login</h2>
+            <p class="sub" id="screenSub">Entre como <b>root</b> ou como garçom cadastrado.</p>
+          </div>
+          <span class="badge"><span>✨</span><strong>Balada Mode</strong></span>
+        </div>
+        <div class="card-b" id="main"></div>
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="card">
+        <div class="card-h">
+          <div>
+            <h2 class="title">Atalhos</h2>
+            <p class="sub">Tudo que você precisa, bem rapidinho.</p>
+          </div>
+        </div>
+        <div class="card-b">
+          <div class="list no-print" id="shortcuts"></div>
+          <div class="hr"></div>
+          <div class="muted" style="font-size:12px;line-height:1.55">
+            <b>Dicas:</b><br/>
+            • Login Root: <span class="mono">root / 1234</span><br/>
+            • Garçons são cadastrados pelo Root.<br/>
+            • Produtos: somente Root cria/edita/exclui.<br/>
+            • Comandas: garçons criam e adicionam consumo.<br/>
+            • Imprimir: na comanda aberta, clique <b>Imprimir</b> (PDF via navegador).
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-h">
+        <h3 id="modalTitle">Título</h3>
+        <p id="modalMsg">Mensagem</p>
+      </div>
+      <div class="modal-b">
+        <button class="btn btn-primary btn-block" id="modalOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ==========================
+   NeonComanda (1 arquivo)
+   ========================== */
+
+/* ---------- Storage Keys ---------- */
+const K_USERS = "neoncomanda.users.v1";
+const K_PRODUCTS = "neoncomanda.products.v1";
+const K_ORDERS = "neoncomanda.orders.v1";
+const K_SESSION = "neoncomanda.session.v1";
+
+/* ---------- Helpers ---------- */
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+const uid = () => Math.random().toString(16).slice(2) + Date.now().toString(16);
+const pad = (n, w=4) => String(n).padStart(w, "0");
+
+function nowISO(){ return new Date().toISOString(); }
+function moneyBRL(v){
+  const n = Number(v || 0);
+  return n.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+}
+function parseMoney(v){
+  // Accept "12,50" or "12.50"
+  if(typeof v === "number") return v;
+  const s = String(v || "").trim().replace(/\./g, "").replace(",", ".");
+  const n = Number(s);
+  return isFinite(n) ? n : NaN;
+}
+function normalizeName(s){
+  return String(s||"").trim().toLowerCase();
+}
+
+function showModal(title, msg, onOk){
+  $("#modalTitle").textContent = title;
+  $("#modalMsg").textContent = msg;
+  $("#modal").classList.remove("hidden");
+  $("#modalOk").onclick = () => {
+    $("#modal").classList.add("hidden");
+    if(typeof onOk === "function") onOk();
+  };
+}
+
+/* ---------- Data Access ---------- */
+function getUsers(){
+  const raw = localStorage.getItem(K_USERS);
+  return raw ? JSON.parse(raw) : [];
+}
+function setUsers(list){ localStorage.setItem(K_USERS, JSON.stringify(list)); }
+
+function getProducts(){
+  const raw = localStorage.getItem(K_PRODUCTS);
+  return raw ? JSON.parse(raw) : [];
+}
+function setProducts(list){ localStorage.setItem(K_PRODUCTS, JSON.stringify(list)); }
+
+function getOrders(){
+  const raw = localStorage.getItem(K_ORDERS);
+  return raw ? JSON.parse(raw) : [];
+}
+function setOrders(list){ localStorage.setItem(K_ORDERS, JSON.stringify(list)); }
+
+function getSession(){
+  const raw = localStorage.getItem(K_SESSION);
+  return raw ? JSON.parse(raw) : null;
+}
+
+
+function requireLogged(){
+  const sess = getSession();
+  if(!sess){
+    showModal("Sessão expirada", "Faça login novamente.");
+    goto("login");
+    throw new Error("Not logged");
+  }
+  return sess;
+}
+function requireRoot(){
+  const sess = requireLogged();
+  if(sess.role !== "root"){
+    showModal("Acesso negado", "Somente o usuário ROOT pode realizar esta ação.");
+    throw new Error("Not root");
+  }
+  return sess;
+}
+function setSession(s){ localStorage.setItem(K_SESSION, JSON.stringify(s)); }
+function clearSession(){ localStorage.removeItem(K_SESSION); }
+
+/* ---------- Boot: ensure root exists ---------- */
+function ensureRoot(){
+  // Root is fixed and not stored as normal user (but we can store for UI)
+  // We'll keep users only for waiters.
+  // However, to allow "change password" for waiters, they are stored.
+  if(!localStorage.getItem(K_USERS)){
+    setUsers([]);
+  }
+  if(!localStorage.getItem(K_PRODUCTS)){
+    setProducts([]);
+  }
+  if(!localStorage.getItem(K_ORDERS)){
+    setOrders([]);
+  }
+}
+ensureRoot();
+
+/* ---------- UI ---------- */
+function setHeader(){
+  const s = getSession();
+  const who = s ? (s.role === "root" ? "ROOT" : ("Garçom: " + s.username)) : "Não autenticado";
+  $("#whoami").textContent = who;
+}
+function setScreen(title, sub){
+  $("#screenTitle").textContent = title;
+  $("#screenSub").innerHTML = sub || "";
+}
+
+function shortcuts(items){
+  const el = $("#shortcuts");
+  el.innerHTML = "";
+  items.forEach(i=>{
+    const b = document.createElement("button");
+    b.className = "btn btn-ghost btn-block";
+    b.textContent = i.label;
+    b.onclick = i.onClick;
+    el.appendChild(b);
+  });
+}
+
+function logout(){
+  clearSession();
+  setHeader();
+  renderLogin();
+}
+
+/* ---------- Auth ---------- */
+function login(username, password){
+  username = String(username||"").trim();
+  password = String(password||"").trim();
+
+  if(username === "root" && password === "1234"){
+    setSession({role:"root", username:"root", at: nowISO()});
+    setHeader();
+    renderRootHome();
+    return;
+  }
+  const users = getUsers();
+  const u = users.find(x => x.username === username);
+  if(!u) return showModal("Ops 😅", "Usuário não encontrado.");
+  if(u.password !== password) return showModal("Senha incorreta 😵", "Confira a senha e tente novamente.");
+  setSession({role:"waiter", username:u.username, at: nowISO()});
+  setHeader();
+  renderWaiterHome();
+}
+
+/* ---------- Screens ---------- */
+function renderLogin(){
+  setScreen("Login", "Entre como <b>root</b> ou como garçom cadastrado.");
+  shortcuts([
+    {label:"Entrar como ROOT (root/1234)", onClick: ()=>{ $("#lg_user").value="root"; $("#lg_pass").value="1234"; }},
+    {label:"Limpar tudo (reset)", onClick: resetAll},
+  ]);
+
+  $("#main").innerHTML = `
+    <div class="form">
+      <div class="field">
+        <label>Usuário</label>
+        <input id="lg_user" placeholder="root ou garçom..." autocomplete="username"/>
+      </div>
+      <div class="field">
+        <label>Senha</label>
+        <div class="row" style="gap:8px">
+          <input id="lg_pass" type="password" placeholder="••••" autocomplete="current-password" style="flex:1"/>
+          <button class="btn btn-ghost btn-sm" id="lg_toggle" type="button">👁️</button>
+        </div>
+        <div class="help">Root fixo: <span class="mono">root / 1234</span></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="lg_btn">Entrar</button>
+    </div>
+  `;
+
+  $("#lg_toggle").onclick = ()=>{
+    const ip = $("#lg_pass");
+    ip.type = ip.type === "password" ? "text" : "password";
+  };
+  $("#lg_btn").onclick = ()=>{
+    login($("#lg_user").value, $("#lg_pass").value);
+  };
+}
+
+function renderRootHome(){
+  setScreen("Admin ROOT", "Cadastre <b>garçons</b> e gerencie <b>produtos</b>. Só o ROOT altera valores.");
+  shortcuts([
+    {label:"➕ Cadastrar Produto", onClick: renderProductCreate},
+    {label:"📦 Visualizar Produtos", onClick: renderProductsList},
+    {label:"👤 Cadastrar Garçom", onClick: renderUserCreate},
+    {label:"👥 Visualizar Garçons", onClick: renderUsersList},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  const products = getProducts();
+  const users = getUsers();
+  const orders = getOrders();
+
+  const openOrders = orders.filter(o=>o.status==="open").length;
+  const closedOrders = orders.filter(o=>o.status==="closed").length;
+
+  $("#main").innerHTML = `
+    <div class="list">
+      <div class="item">
+        <div class="left">
+          <div class="name">📦 Produtos</div>
+          <div class="meta">${products.length} cadastrados</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" onclick="renderProductCreate()">Cadastrar</button>
+          <button class="btn btn-ghost btn-sm" onclick="renderProductsList()">Ver</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="left">
+          <div class="name">👥 Garçons</div>
+          <div class="meta">${users.length} usuários cadastrados</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" onclick="renderUserCreate()">Cadastrar</button>
+          <button class="btn btn-ghost btn-sm" onclick="renderUsersList()">Ver</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="left">
+          <div class="name">🧾 Comandas</div>
+          <div class="meta">${openOrders} abertas • ${closedOrders} fechadas</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="renderOrdersAdmin()">Visualizar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+    <div class="row">
+      <button class="btn btn-ghost" onclick="renderOrdersAdmin()">🧾 Visualizar Comandas</button>
+      <button class="btn btn-danger" onclick="resetAll()">🧨 Reset Geral</button>
+    </div>
+  `;
+}
+
+function renderWaiterHome(){
+  const s = getSession();
+  setScreen("Painel do Garçom", `Olá, <b>${s.username}</b> 💖 crie e gerencie suas comandas.`);
+  shortcuts([
+    {label:"➕ Nova Comanda", onClick: renderOrderCreate},
+    {label:"🧾 Minhas Comandas", onClick: renderMyOrders},
+    {label:"🔑 Alterar Minha Senha", onClick: renderWaiterChangePassword},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  const orders = getOrders().filter(o=>o.waiter === s.username);
+  const open = orders.filter(o=>o.status==="open").length;
+  const closed = orders.filter(o=>o.status==="closed").length;
+
+  $("#main").innerHTML = `
+    <div class="list">
+      <div class="item">
+        <div class="left">
+          <div class="name">🧾 Suas Comandas</div>
+          <div class="meta">${open} abertas • ${closed} fechadas</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" onclick="renderOrderCreate()">Nova</button>
+          <button class="btn btn-ghost btn-sm" onclick="renderMyOrders()">Ver</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="left">
+          <div class="name">📦 Produtos cadastrados</div>
+          <div class="meta">${getProducts().length} itens disponíveis</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="renderProductsReadOnly()">Visualizar</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- Root: Users ---------- */
+function renderUserCreate(){
+  setScreen("Cadastrar Garçom", "Somente o <b>ROOT</b> cadastra usuários.");
+  shortcuts([
+    {label:"⬅️ Voltar", onClick: renderRootHome},
+    {label:"👥 Ver Garçons", onClick: renderUsersList},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  $("#main").innerHTML = `
+    <div class="form">
+      <div class="field">
+        <label>Usuário (login do garçom)</label>
+        <input id="u_user" placeholder="ex: ana, joao, garcom01" autocomplete="username"/>
+        <div class="help">Sem espaços. Use letras/números. Não pode repetir.</div>
+      </div>
+      <div class="field">
+        <label>Senha</label>
+        <div class="row" style="gap:8px">
+          <input id="u_pass" type="password" placeholder="senha simples" autocomplete="new-password" style="flex:1"/>
+          <button class="btn btn-ghost btn-sm" id="u_toggle" type="button">👁️</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="u_save">Cadastrar Garçom</button>
+    </div>
+  `;
+
+  $("#u_toggle").onclick = ()=>{
+    const ip = $("#u_pass");
+    ip.type = ip.type === "password" ? "text" : "password";
+  };
+
+  $("#u_save").onclick = ()=>{
+    const username = String($("#u_user").value||"").trim();
+    const password = String($("#u_pass").value||"").trim();
+    if(!username || !password) return showModal("Faltou algo 😅", "Preencha usuário e senha.");
+
+    if(username.toLowerCase() === "root") return showModal("Ops 😵", "O usuário 'root' é reservado.");
+
+    const users = getUsers();
+    if(users.some(u => u.username === username)){
+      return showModal("Ops 😅", "Já existe um garçom com esse usuário.");
+    }
+    users.push({id: uid(), username, password, createdAt: nowISO()});
+    setUsers(users);
+
+    showModal("Sucesso ✨", "Garçom cadastrado com sucesso!", ()=> renderUsersList());
+  };
+}
+
+function renderUsersList(){
+  setScreen("Garçons cadastrados", "Gerencie usuários (senha / excluir).");
+  shortcuts([
+    {label:"➕ Cadastrar Garçom", onClick: renderUserCreate},
+    {label:"⬅️ Voltar", onClick: renderRootHome},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  const users = getUsers();
+  $("#main").innerHTML = `
+    <div class="row">
+      <span class="badge">👥 <strong>${users.length}</strong> garçons</span>
+    </div>
+    <div class="hr"></div>
+    <div class="list" id="usersList"></div>
+  `;
+
+  const el = $("#usersList");
+  if(users.length === 0){
+    el.innerHTML = `<div class="muted">Nenhum garçom cadastrado ainda.</div>`;
+    return;
+  }
+  users.forEach(u=>{
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = `
+      <div class="left">
+        <div class="name">@${u.username}</div>
+        <div class="meta">Criado em ${new Date(u.createdAt).toLocaleString("pt-BR")}</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost btn-sm" onclick="renderUserEdit('${u.id}')">Editar senha</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">Excluir</button>
+      </div>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function renderUserEdit(userId){
+  const users = getUsers();
+  const u = users.find(x=>x.id===userId);
+  if(!u) return showModal("Ops", "Usuário não encontrado.", renderUsersList);
+
+  setScreen("Editar Garçom", `Alterar senha de <b>@${u.username}</b>.`);
+  shortcuts([
+    {label:"⬅️ Voltar", onClick: renderUsersList},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  $("#main").innerHTML = `
+    <div class="form">
+      <div class="field">
+        <label>Usuário</label>
+        <input value="${u.username}" disabled/>
+      </div>
+      <div class="field">
+        <label>Nova senha</label>
+        <div class="row" style="gap:8px">
+          <input id="ue_pass" type="password" placeholder="nova senha" style="flex:1"/>
+          <button class="btn btn-ghost btn-sm" id="ue_toggle" type="button">👁️</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="ue_save">Salvar</button>
+    </div>
+  `;
+
+  $("#ue_toggle").onclick = ()=>{
+    const ip = $("#ue_pass");
+    ip.type = ip.type === "password" ? "text" : "password";
+  };
+  $("#ue_save").onclick = ()=>{
+    const pass = String($("#ue_pass").value||"").trim();
+    if(!pass) return showModal("Faltou algo 😅", "Digite a nova senha.");
+    u.password = pass;
+    setUsers(users);
+    showModal("Pronto ✨", "Senha alterada com sucesso!", ()=> renderUsersList());
+  };
+}
+
+function deleteUser(userId){
+  const users = getUsers();
+  const u = users.find(x=>x.id===userId);
+  if(!u) return showModal("Ops", "Usuário não encontrado.");
+  showModal("Confirmar", `Deseja excluir o garçom <b>@${u.username}</b>?`, ()=>{
+    const list = getUsers().filter(x=>x.id!==userId);
+    setUsers(list);
+    showModal("Ok!", "Usuário excluído.", ()=> renderUsersList());
+  });
+}
+
+/* ---------- Root: Products ---------- */
+function renderProductCreate(){
+  setScreen("Cadastrar Produto", "Produtos são usados pelos garçons nas comandas.");
+  shortcuts([
+    {label:"📦 Ver Produtos", onClick: renderProductsList},
+    {label:"⬅️ Voltar", onClick: renderRootHome},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  $("#main").innerHTML = `
+    <div class="form">
+      <div class="field">
+        <label>Nome do produto</label>
+        <input id="p_name" placeholder="ex: Vodka Neon, Red Bull, Caipirinha..."/>
+        <div class="help">Não pode repetir nome (nem com maiúsculas/minúsculas).</div>
+      </div>
+      <div class="field">
+        <label>Preço (R$)</label>
+        <input id="p_price" placeholder="ex: 12,50"/>
+      </div>
+      <button class="btn btn-primary btn-block" id="p_save">Cadastrar Produto</button>
+    </div>
+  `;
+
+  $("#p_save").onclick = ()=>{
+    const name = String($("#p_name").value||"").trim();
+    const price = parseMoney($("#p_price").value);
+    if(!name || !isFinite(price) || price<=0){
+      return showModal("Faltou algo 😅", "Preencha nome e um preço válido.");
+    }
+    const list = getProducts();
+    const normalized = normalizeName(name);
+    const exists = list.some(p => normalizeName(p.name) === normalized);
+    if(exists){
+      return showModal("Ops 😅", "Já existe um produto com esse nome. Escolha outro!");
+    }
+    list.push({id: uid(), name, price, createdAt: nowISO()});
+    setProducts(list);
+    showModal("Sucesso ✨", "Produto cadastrado com sucesso!", ()=> renderProductsList());
+  };
+}
+
+function renderProductsList(){
+  setScreen("Produtos", "Editar valores / excluir (somente ROOT).");
+  shortcuts([
+    {label:"➕ Cadastrar Produto", onClick: renderProductCreate},
+    {label:"⬅️ Voltar", onClick: renderRootHome},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  const list = getProducts();
+  $("#main").innerHTML = `
+    <div class="row">
+      <span class="badge">📦 <strong>${list.length}</strong> produtos</span>
+    </div>
+    <div class="hr"></div>
+    <div class="list" id="prodList"></div>
+  `;
+
+  const el = $("#prodList");
+  if(list.length === 0){
+    el.innerHTML = `<div class="muted">Nenhum produto cadastrado ainda.</div>`;
+    return;
+  }
+  list
+    .slice()
+    .sort((a,b)=> normalizeName(a.name).localeCompare(normalizeName(b.name)))
+    .forEach(p=>{
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `
+        <div class="left">
+          <div class="name">${p.name}</div>
+          <div class="meta">${moneyBRL(p.price)}</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="renderProductEdit('${p.id}')">Editar</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Excluir</button>
+        </div>
+      `;
+      el.appendChild(div);
+    });
+}
+
+function renderProductEdit(productId){
+  const list = getProducts();
+  const p = list.find(x=>x.id===productId);
+  if(!p) return showModal("Ops", "Produto não encontrado.", renderProductsList);
+
+  setScreen("Editar Produto", "Altere nome e preço (com validação de nome único).");
+  shortcuts([
+    {label:"⬅️ Voltar", onClick: renderProductsList},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  $("#main").innerHTML = `
+    <div class="form">
+      <div class="field">
+        <label>Nome</label>
+        <input id="pe_name" value="${p.name}"/>
+      </div>
+      <div class="field">
+        <label>Preço (R$)</label>
+        <input id="pe_price" value="${String(p.price).replace(".", ",")}"/>
+      </div>
+      <button class="btn btn-primary btn-block" id="pe_save">Salvar Alterações</button>
+    </div>
+  `;
+
+  $("#pe_save").onclick = ()=>{
+    const name = String($("#pe_name").value||"").trim();
+    const price = parseMoney($("#pe_price").value);
+    if(!name || !isFinite(price) || price<=0){
+      return showModal("Faltou algo 😅", "Preencha nome e um preço válido.");
+    }
+    const normalized = normalizeName(name);
+    const conflict = list.some(x => x.id !== p.id && normalizeName(x.name) === normalized);
+    if(conflict){
+      return showModal("Ops 😅", "Já existe outro produto com esse nome. Escolha outro!");
+    }
+    p.name = name;
+    p.price = price;
+    setProducts(list);
+    showModal("Sucesso ✨", "Produto alterado com sucesso!", ()=> renderProductsList());
+  };
+}
+
+function deleteProduct(productId){
+  const list = getProducts();
+  const p = list.find(x=>x.id===productId);
+  if(!p) return showModal("Ops", "Produto não encontrado.");
+  showModal("Confirmar", `Excluir o produto <b>${p.name}</b>?`, ()=>{
+    const newList = getProducts().filter(x=>x.id!==productId);
+    setProducts(newList);
+    showModal("Ok!", "Produto excluído.", ()=> renderProductsList());
+  });
+}
+
+/* ---------- Waiter: Read-only products ---------- */
+function renderProductsReadOnly(){
+  const s = getSession();
+  setScreen("Produtos disponíveis", "Somente visualização (ROOT altera valores).");
+  shortcuts([
+    {label:"⬅️ Voltar", onClick: renderWaiterHome},
+    {label:"🧾 Minhas Comandas", onClick: renderMyOrders},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  const list = getProducts();
+  $("#main").innerHTML = `
+    <div class="row">
+      <span class="badge">📦 <strong>${list.length}</strong> produtos</span>
+    </div>
+    <div class="hr"></div>
+    <div class="list" id="prodRO"></div>
+  `;
+
+  const el = $("#prodRO");
+  if(list.length === 0){
+    el.innerHTML = `<div class="muted">Nenhum produto cadastrado ainda. Peça ao ROOT.</div>`;
+    return;
+  }
+  list
+    .slice()
+    .sort((a,b)=> normalizeName(a.name).localeCompare(normalizeName(b.name)))
+    .forEach(p=>{
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `
+        <div class="left">
+          <div class="name">${p.name}</div>
+          <div class="meta">${moneyBRL(p.price)}</div>
+        </div>
+        <div class="actions">
+          <span class="badge">Somente leitura</span>
+        </div>
+      `;
+      el.appendChild(div);
+    });
+}
+
+/* ---------- Orders / Comandas ---------- */
+function nextOrderNumber(){
+  const orders = getOrders();
+  const max = orders.reduce((m,o)=> Math.max(m, o.number || 0), 0);
+  return max + 1;
+}
+
+function renderOrderCreate(){
+  const s = getSession();
+  const products = getProducts();
+  if(products.length === 0){
+    return showModal("Sem produtos 😵", "Peça ao ROOT para cadastrar produtos antes de abrir comandas.", renderWaiterHome);
+  }
+
+  const num = nextOrderNumber();
+  const id = uid();
+
+  const orders = getOrders();
+  orders.push({
+    id,
+    number: num,
+    waiter: s.username,
+    status: "open",
+    createdAt: nowISO(),
+    closedAt: null,
+    items: [] // {productId, name, price, qty}
+  });
+  setOrders(orders);
+  showModal("Comanda criada ✨", `Comanda <b>#${pad(num)}</b> aberta com sucesso!`, ()=> renderOrderDetail(id));
+}
+
+function renderMyOrders(){
+  const s = getSession();
+  setScreen("Minhas Comandas", "Gerencie suas comandas abertas e fechadas.");
+  shortcuts([
+    {label:"➕ Nova Comanda", onClick: renderOrderCreate},
+    {label:"⬅️ Voltar", onClick: renderWaiterHome},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  const orders = getOrders().filter(o=>o.waiter===s.username)
+    .slice()
+    .sort((a,b)=> (b.number||0)-(a.number||0));
+
+  $("#main").innerHTML = `
+    <div class="row">
+      <span class="badge">🧾 <strong>${orders.length}</strong> comandas</span>
+    </div>
+    <div class="hr"></div>
+    <div class="list" id="myOrders"></div>
+  `;
+
+  const el = $("#myOrders");
+  if(orders.length === 0){
+    el.innerHTML = `<div class="muted">Você ainda não abriu nenhuma comanda.</div>`;
+    return;
+  }
+  orders.forEach(o=>{
+    const total = orderTotal(o);
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = `
+      <div class="left">
+        <div class="name">Comanda #${pad(o.number)} • ${o.status==="open" ? "ABERTA" : "FECHADA"}</div>
+        <div class="meta">Total: ${moneyBRL(total)} • Itens: ${o.items.reduce((s,i)=>s+i.qty,0)}</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-sm" onclick="renderOrderDetail('${o.id}')">Abrir</button>
+      </div>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function renderOrderDetail(orderId){
+  const s = getSession();
+  const orders = getOrders();
+  const o = orders.find(x=>x.id===orderId);
+  if(!o) return showModal("Ops", "Comanda não encontrada.", renderMyOrders);
+
+  // Only owner waiter can open (unless root via admin view)
+  if(s.role==="waiter" && o.waiter !== s.username){
+    return showModal("Sem permissão", "Você só pode abrir suas próprias comandas.", renderMyOrders);
+  }
+
+  const products = getProducts().slice().sort((a,b)=> normalizeName(a.name).localeCompare(normalizeName(b.name)));
+
+  const isOpen = o.status === "open";
+  const total = orderTotal(o);
+
+  setScreen(`Comanda #${pad(o.number)}`, `Garçom: <b>${o.waiter}</b> • Status: <b>${isOpen ? "ABERTA" : "FECHADA"}</b>`);
+  shortcuts([
+    ...(s.role==="waiter"
+      ? [
+          {label:"⬅️ Voltar", onClick: renderMyOrders},
+          {label:"➕ Nova Comanda", onClick: renderOrderCreate},
+        ]
+      : [
+          {label:"⬅️ Voltar", onClick: renderOrdersAdmin},
+        ]),
+    {label:"🖨️ Imprimir", onClick: ()=> printOrder(orderId)},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  $("#main").innerHTML = `
+    <div class="row">
+      <span class="badge">🧾 <strong>#${pad(o.number)}</strong></span>
+      <span class="badge">👤 <strong>${o.waiter}</strong></span>
+      <span class="badge">${isOpen ? "🟢 ABERTA" : "⚫ FECHADA"}</span>
+      <span class="badge">💰 <strong>${moneyBRL(total)}</strong></span>
+    </div>
+
+    <div class="hr"></div>
+
+    ${isOpen ? `
+    <div class="card" style="border-radius:20px">
+      <div class="card-b">
+        <div class="split">
+          <div class="field">
+            <label>Adicionar produto</label>
+            <select id="add_prod">
+              ${products.map(p=>`<option value="${p.id}">${p.name} — ${moneyBRL(p.price)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label>Quantidade</label>
+            <input id="add_qty" type="number" min="1" value="1"/>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="add_btn">Adicionar na comanda</button>
+        <div class="help">O preço aplicado é o do produto cadastrado no momento da adição.</div>
+      </div>
+    </div>
+    <div class="hr"></div>
+    ` : ``}
+
+    <div class="list" id="orderItems"></div>
+
+    <div class="hr"></div>
+
+    <div class="row">
+      ${isOpen ? `
+        <button class="btn btn-good" onclick="closeOrder('${o.id}')">✅ Fechar Comanda</button>
+      ` : ``}
+      <button class="btn btn-ghost" onclick="printOrder('${o.id}')">🖨️ Imprimir</button>
+      ${s.role==="root" ? `<button class="btn btn-danger" onclick="deleteOrder('${o.id}')">🗑️ Excluir</button>` : ``}
+    </div>
+  `;
+
+  if(isOpen){
+    $("#add_btn").onclick = ()=>{
+      const pid = $("#add_prod").value;
+      const qty = Number($("#add_qty").value || 1);
+      if(!pid || !isFinite(qty) || qty<=0) return showModal("Ops", "Quantidade inválida.");
+      addItemToOrder(orderId, pid, qty);
+    };
+  }
+
+  renderOrderItems(orderId);
+}
+
+function renderOrderItems(orderId){
+  const orders = getOrders();
+  const o = orders.find(x=>x.id===orderId);
+  const el = $("#orderItems");
+  if(!o || !el) return;
+
+  if(o.items.length === 0){
+    el.innerHTML = `<div class="muted">Nenhum item adicionado ainda.</div>`;
+    return;
+  }
+
+  el.innerHTML = "";
+  o.items.forEach(it=>{
+    const div = document.createElement("div");
+    div.className = "item";
+    const subtotal = it.qty * it.price;
+    div.innerHTML = `
+      <div class="left">
+        <div class="name">${it.name}</div>
+        <div class="meta">${it.qty} x ${moneyBRL(it.price)} = <b>${moneyBRL(subtotal)}</b></div>
+      </div>
+      <div class="actions">
+        ${o.status==="open" ? `
+          <button class="btn btn-ghost btn-sm" onclick="changeItemQty('${o.id}','${it.productId}',-1)">-</button>
+          <button class="btn btn-ghost btn-sm" onclick="changeItemQty('${o.id}','${it.productId}',+1)">+</button>
+          <button class="btn btn-danger btn-sm" onclick="removeItem('${o.id}','${it.productId}')">Excluir</button>
+        ` : `<span class="badge">Fechada</span>`}
+      </div>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function addItemToOrder(orderId, productId, qty){
+  const orders = getOrders();
+  const o = orders.find(x=>x.id===orderId);
+  if(!o || o.status!=="open") return showModal("Ops", "Comanda não está aberta.");
+
+  const products = getProducts();
+  const p = products.find(x=>x.id===productId);
+  if(!p) return showModal("Ops", "Produto não encontrado (talvez foi excluído).");
+
+  const it = o.items.find(x=>x.productId===productId);
+  if(it){
+    it.qty += qty;
+  }else{
+    o.items.push({productId, name:p.name, price:p.price, qty});
+  }
+  setOrders(orders);
+  showModal("Adicionado ✨", `${qty}x <b>${p.name}</b> adicionado na comanda!`, ()=> renderOrderDetail(orderId));
+}
+
+function changeItemQty(orderId, productId, delta){
+  const orders = getOrders();
+  const o = orders.find(x=>x.id===orderId);
+  if(!o || o.status!=="open") return;
+
+  const it = o.items.find(x=>x.productId===productId);
+  if(!it) return;
+  it.qty += delta;
+  if(it.qty <= 0){
+    o.items = o.items.filter(x=>x.productId!==productId);
+  }
+  setOrders(orders);
+  renderOrderDetail(orderId);
+}
+
+function removeItem(orderId, productId){
+  const orders = getOrders();
+  const o = orders.find(x=>x.id===orderId);
+  if(!o || o.status!=="open") return;
+
+  o.items = o.items.filter(x=>x.productId!==productId);
+  setOrders(orders);
+  renderOrderDetail(orderId);
+}
+
+function orderTotal(o){
+  return (o.items||[]).reduce((s,it)=> s + (it.qty * it.price), 0);
+}
+
+function closeOrder(orderId){
+  const orders = getOrders();
+  const o = orders.find(x=>x.id===orderId);
+  if(!o) return showModal("Ops", "Comanda não encontrada.");
+  if(o.items.length === 0) return showModal("Sem itens 😅", "Adicione pelo menos 1 item antes de fechar.");
+
+  o.status = "closed";
+  o.closedAt = nowISO();
+  setOrders(orders);
+  showModal("Fechada ✨", `Comanda <b>#${pad(o.number)}</b> fechada! Total: <b>${moneyBRL(orderTotal(o))}</b>`, ()=> renderOrderDetail(orderId));
+}
+
+/* ---------- Admin: View orders ---------- */
+function renderOrdersAdmin(){
+  setScreen("Comandas (Admin)", "Visualização geral de comandas abertas e fechadas.");
+  shortcuts([
+    {label:"⬅️ Voltar", onClick: renderRootHome},
+    {label:"📦 Produtos", onClick: renderProductsList},
+    {label:"👥 Garçons", onClick: renderUsersList},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  const orders = getOrders().slice().sort((a,b)=> (b.number||0)-(a.number||0));
+  $("#main").innerHTML = `
+    <div class="row">
+      <span class="badge">🧾 <strong>${orders.length}</strong> comandas</span>
+      <span class="badge">🟢 <strong>${orders.filter(o=>o.status==="open").length}</strong> abertas</span>
+      <span class="badge">⚫ <strong>${orders.filter(o=>o.status==="closed").length}</strong> fechadas</span>
+    </div>
+    <div class="hr"></div>
+    <div class="list" id="admOrders"></div>
+  `;
+  const el = $("#admOrders");
+  if(orders.length===0){
+    el.innerHTML = `<div class="muted">Nenhuma comanda registrada ainda.</div>`;
+    return;
+  }
+  orders.forEach(o=>{
+    const div = document.createElement("div");
+    div.className="item";
+    div.innerHTML = `
+      <div class="left">
+        <div class="name">Comanda #${pad(o.number)} • ${o.status==="open" ? "ABERTA" : "FECHADA"}</div>
+        <div class="meta">Garçom: ${o.waiter} • Total: <b>${moneyBRL(orderTotal(o))}</b></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-sm" onclick="renderOrderDetail('${o.id}')">Abrir</button>
+      </div>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function deleteOrder(orderId){
+  const orders = getOrders();
+  const o = orders.find(x=>x.id===orderId);
+  if(!o) return showModal("Ops", "Comanda não encontrada.");
+  showModal("Confirmar", `Excluir a comanda <b>#${pad(o.number)}</b>?`, ()=>{
+    setOrders(getOrders().filter(x=>x.id!==orderId));
+    showModal("Ok!", "Comanda excluída.", ()=> renderOrdersAdmin());
+  });
+}
+
+/* ---------- Waiter: Change password ---------- */
+function renderWaiterChangePassword(){
+  const s = getSession();
+  setScreen("Alterar Senha", "Troque sua senha quando quiser 💖");
+  shortcuts([
+    {label:"⬅️ Voltar", onClick: renderWaiterHome},
+    {label:"🚪 Sair", onClick: logout},
+  ]);
+
+  $("#main").innerHTML = `
+    <div class="form">
+      <div class="field">
+        <label>Usuário</label>
+        <input value="${s.username}" disabled/>
+      </div>
+      <div class="field">
+        <label>Senha atual</label>
+        <div class="row" style="gap:8px">
+          <input id="wp_old" type="password" placeholder="senha atual" style="flex:1"/>
+          <button class="btn btn-ghost btn-sm" id="wp_t1" type="button">👁️</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Nova senha</label>
+        <div class="row" style="gap:8px">
+          <input id="wp_new" type="password" placeholder="nova senha" style="flex:1"/>
+          <button class="btn btn-ghost btn-sm" id="wp_t2" type="button">👁️</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="wp_save">Salvar</button>
+    </div>
+  `;
+
+  $("#wp_t1").onclick = ()=>{ const ip=$("#wp_old"); ip.type = ip.type==="password"?"text":"password"; };
+  $("#wp_t2").onclick = ()=>{ const ip=$("#wp_new"); ip.type = ip.type==="password"?"text":"password"; };
+
+  $("#wp_save").onclick = ()=>{
+    const oldp = String($("#wp_old").value||"").trim();
+    const newp = String($("#wp_new").value||"").trim();
+    if(!oldp || !newp) return showModal("Faltou algo 😅", "Preencha senha atual e nova senha.");
+    const users = getUsers();
+    const u = users.find(x=>x.username===s.username);
+    if(!u) return showModal("Ops", "Usuário não encontrado.");
+    if(u.password !== oldp) return showModal("Senha incorreta 😵", "Senha atual não confere.");
+    u.password = newp;
+    setUsers(users);
+    showModal("Pronto ✨", "Senha alterada com sucesso!", ()=> renderWaiterHome());
+  };
+}
+
+/* ---------- Printing ---------- */
+function printOrder(orderId){
+  const orders = getOrders();
+  const o = orders.find(x=>x.id===orderId);
+  if(!o) return showModal("Ops", "Comanda não encontrada.");
+
+  // Create printable view in new window (PDF via browser print)
+  const w = window.open("", "_blank");
+  const itemsHTML = (o.items||[]).map(it=>{
+    const subtotal = it.qty * it.price;
+    return `
+      <tr>
+        <td style="padding:6px 0">${it.name}</td>
+        <td style="padding:6px 0;text-align:center">${it.qty}</td>
+        <td style="padding:6px 0;text-align:right">${moneyBRL(it.price)}</td>
+        <td style="padding:6px 0;text-align:right"><b>${moneyBRL(subtotal)}</b></td>
+      </tr>
+    `;
+  }).join("");
+
+  const html = `
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Comanda #${pad(o.number)}</title>
+<style>
+  body{font-family: Arial, sans-serif; margin:22px; color:#000}
+  h1{margin:0;font-size:18px}
+  .muted{color:#444;font-size:12px;margin-top:6px}
+  .box{border:1px solid #ddd;border-radius:12px;padding:14px;margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#333;border-bottom:1px solid #ddd;padding:8px 0;text-align:left}
+  .right{text-align:right}
+  .center{text-align:center}
+  .total{font-size:16px}
+  .line{height:1px;background:#ddd;margin:12px 0}
+  @media print{
+    button{display:none}
+  }
+</style>
+</head>
+<body>
+  <h1>🧾 COMANDA #${pad(o.number)}</h1>
+  <div class="muted">
+    Garçom: <b>${o.waiter}</b><br/>
+    Status: <b>${o.status==="open" ? "ABERTA" : "FECHADA"}</b><br/>
+    Abertura: ${new Date(o.createdAt).toLocaleString("pt-BR")}<br/>
+    ${o.closedAt ? `Fechamento: ${new Date(o.closedAt).toLocaleString("pt-BR")}<br/>` : ``}
+  </div>
+
+  <div class="box">
+    <table>
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th class="center">Qtd</th>
+          <th class="right">Preço</th>
+          <th class="right">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${itemsHTML || `<tr><td colspan="4" style="padding:10px 0;color:#666">Sem itens.</td></tr>`}
+      </tbody>
+    </table>
+
+    <div class="line"></div>
+    <div class="total right"><b>Total: ${moneyBRL(orderTotal(o))}</b></div>
+  </div>
+
+  <div class="muted" style="margin-top:14px">
+    NeonComanda • impressão gerada em ${new Date().toLocaleString("pt-BR")}
+  </div>
+
+  <button onclick="window.print()" style="margin-top:14px;padding:10px 12px;border-radius:10px;border:1px solid #ddd;background:#fff;cursor:pointer">
+    🖨️ Imprimir / Salvar em PDF
+  </button>
+
+  <script>setTimeout(()=>window.print(), 400);<\/script>
+</body>
+</html>`;
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+}
+
+/* ---------- Reset ---------- */
+function resetAll(){
+  showModal("Reset geral", "Isso apaga TUDO (produtos, garçons, comandas). Tem certeza?", ()=>{
+    localStorage.removeItem(K_USERS);
+    localStorage.removeItem(K_PRODUCTS);
+    localStorage.removeItem(K_ORDERS);
+    localStorage.removeItem(K_SESSION);
+    ensureRoot();
+    setHeader();
+    showModal("Pronto ✨", "Sistema resetado.", ()=> renderLogin());
+  });
+}
+
+/* ---------- Router ---------- */
+function boot(){
+  setHeader();
+  const s = getSession();
+  if(!s) return renderLogin();
+  if(s.role === "root") return renderRootHome();
+  return renderWaiterHome();
+}
+boot();
+</script>
+</body>
+</html>
